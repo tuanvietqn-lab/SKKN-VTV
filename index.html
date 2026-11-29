@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện Học liệu Số Toán THPT | Võ Tuấn Việt</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.55;
+    }
+
+    /* Banner đầu trang */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 36px 20px 32px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .author-meta {
+      font-size: 0.88rem;
+      color: #93c5fd;
+      font-weight: 500;
+    }
+
+    /* Khung nội dung chính */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Thanh công cụ tìm kiếm & điều khiển */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: #e2e8f0;
+      color: var(--slate-900);
+    }
+
+    /* Bộ lọc loại học liệu */
+    .type-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      color: var(--slate-700);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Khung cây thư mục */
+    .tree-panel {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .tree-list {
+      list-style: none;
+    }
+
+    .tree-children {
+      list-style: none;
+      margin-left: 14px;
+      padding-left: 16px;
+      border-left: 2px solid var(--slate-200);
+      margin-top: 4px;
+    }
+
+    .tree-folder {
+      margin-bottom: 6px;
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .folder-header:hover {
+      background: var(--slate-100);
+    }
+
+    .tree-folder.level-0 > .folder-header {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .tree-folder.level-0 > .folder-header:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .tree-folder.level-1 > .folder-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .tree-folder.level-2 > .folder-header {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .caret {
+      display: inline-block;
+      width: 14px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      transition: transform 0.18s ease;
+    }
+
+    .tree-folder.open > .folder-header .caret {
+      transform: rotate(90deg);
+    }
+
+    .tree-folder:not(.open) > .tree-children {
+      display: none;
+    }
+
+    .folder-name {
+      flex: 1;
+    }
+
+    .count-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Mục học liệu (lá của cây) */
+    .tree-item {
+      margin: 6px 0;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .item-row:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 3px 10px rgba(30, 64, 175, 0.06);
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .badge-web { background: var(--primary-soft); color: var(--primary); }
+    .badge-manim { background: var(--purple-soft); color: var(--purple); }
+    .badge-latex { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-doc { background: var(--amber-soft); color: var(--amber); }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+    }
+
+    .item-btn {
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .item-btn:hover { opacity: 0.9; }
+    .btn-web { background: var(--primary); color: #ffffff; }
+    .btn-manim { background: var(--purple); color: #ffffff; }
+    .btn-latex { background: var(--emerald); color: #ffffff; }
+    .btn-doc { background: var(--amber); color: #ffffff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--slate-500);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 640px) {
+      .tree-children {
+        margin-left: 8px;
+        padding-left: 10px;
+      }
+      .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .item-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      border-top: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">PHỤ LỤC SỐ — SÁNG KIẾN KINH NGHIỆM MÔN TOÁN THPT</div>
+      <h1>Thư viện Học liệu Trực quan Toán học</h1>
+      <p>
+        Tổng hợp các mô phỏng tương tác Web (HTML + KaTeX), video hoạt họa Manim và phiếu học tập LaTeX được xây dựng với sự hỗ trợ của Gemini AI.
+      </p>
+      <div class="author-meta">Tác giả: Võ Tuấn Việt &nbsp;•&nbsp; Trường THPT Chuyên Lê Quý Đôn</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thanh tìm kiếm & nút mở/thu gọn -->
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm nhanh theo tên bài học, chương, hoặc học liệu..." />
+      </div>
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="btnExpandAll">Mở rộng tất cả</button>
+        <button class="tool-btn" id="btnCollapseAll">Thu gọn tất cả</button>
+      </div>
+    </div>
+
+    <!-- Bộ lọc theo loại -->
+    <div class="type-filters" id="typeFilters">
+      <button class="filter-chip active" data-type="all">Tất cả</button>
+      <button class="filter-chip" data-type="web">🌐 Mô phỏng Web</button>
+      <button class="filter-chip" data-type="manim">🎬 Video Manim</button>
+      <button class="filter-chip" data-type="latex">📄 Phiếu LaTeX</button>
+      <button class="filter-chip" data-type="doc">📘 Giáo án / Tài liệu</button>
+    </div>
+
+    <!-- Khu vực hiển thị cây thư mục -->
+    <section class="tree-panel">
+      <ul class="tree-list" id="treeRoot"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Học liệu phục vụ giảng dạy môn Toán theo Chương trình GDPT 2018 &nbsp;|&nbsp; Lưu trữ trên GitHub Pages
+  </footer>
+
+  <script>
+    /* =========================================================================
+       KHU VỰC CHỈNH SỬA CÂY THƯ MỤC HỌC LIỆU
+       - Thư mục (nhánh): có thuộc tính `name`, `open` (true/false), và `children: [...]`
+       - Học liệu (lá): có `title`, `desc`, `type` ("web" | "manim" | "latex" | "doc"), `url`, `newTab`
+       Bạn có thể lồng bao nhiêu cấp thư mục tùy ý!
+       ========================================================================= */
+    const treeData = [
+      {
+        name: "Toán 12 (Chương trình GDPT 2018)",
+        open: true,
+        children: [
+          {
+            name: "Chương I: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+            open: true,
+            children: [
+              {
+                name: "Bài 1: Tính đơn điệu và cực trị của hàm số",
+                open: true,
+                children: [
+                  {
+                    title: "Mô phỏng: Khảo sát Sự biến thiên & Cực trị Hàm bậc ba",
+                    desc: "Kéo thanh trượt tham số m để quan sát đồ thị, tiếp tuyến nằm ngang, quỹ tích cực trị và đạo hàm cập nhật bằng KaTeX.",
+                    type: "web",
+                    url: "mo-phong-ham-bac-ba.html",
+                    newTab: false
+                  },
+                  {
+                    title: "Video Manim: Mối liên hệ giữa dấu y' và tính đơn điệu",
+                    desc: "Tiếp tuyến trượt dọc theo đồ thị y = x³ - 3x + 1, đổi màu theo dấu hệ số góc k = y' kèm thuyết minh tiếng Việt.",
+                    type: "manim",
+                    url: "https://www.youtube.com/", // Thay bằng link YouTube thực tế
+                    newTab: true
+                  },
+                  {
+                    title: "Phiếu học tập số 01: Tính đơn điệu & Cực trị (PDF)",
+                    desc: "Phiếu khám phá biên soạn bằng LaTeX + TikZ đồng bộ với mô phỏng Web và Video Manim.",
+                    type: "latex",
+                    url: "phieu-hoc-tap-01.pdf", // Tải file PDF lên cùng kho GitHub
+                    newTab: true
+                  }
+                ]
+              },
+              {
+                name: "Bài 3: Đường tiệm cận của đồ thị hàm số",
+                open: true,
+                children: [
+                  {
+                    title: "Mô phỏng: Trực quan hóa Đường tiệm cận xiên",
+                    desc: "Điều chỉnh hệ số a, b, k, x₀ và cho điểm M chạy ra vô cực để quan sát khoảng cách MN tiến dần về 0.",
+                    type: "web",
+                    url: "mo-phong-tiem-can-xien.html",
+                    newTab: false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name: "Chương IV: Nguyên hàm và Tích phân",
+            open: false,
+            children: [
+              {
+                title: "Video Manim: Ý nghĩa hình học của Tích phân (Tổng Riemann)",
+                desc: "Minh họa quá trình chia nhỏ hình thang cong thành n hình chữ nhật khi n tiến ra vô cực.",
+                type: "manim",
+                url: "https://www.youtube.com/", // Thay bằng link YouTube thực tế
+                newTab: true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Toán 11 (Chương trình GDPT 2018)",
+        open: false,
+        children: [
+          {
+            name: "Chương VII: Quan hệ vuông góc trong không gian",
+            open: false,
+            children: [
+              {
+                title: "Hoạt họa 3D: Góc nhị diện và Góc phẳng nhị diện",
+                desc: "Video dựng bằng Manim minh họa quá trình mở/đóng hai nửa mặt phẳng và chứng minh tính bất biến của góc phẳng nhị diện.",
+                type: "manim",
+                url: "https://www.youtube.com/", // Thay bằng link YouTube thực tế
+                newTab: true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Tài liệu SKKN & Thực nghiệm sư phạm",
+        open: false,
+        children: [
+          {
+            title: "Giáo án minh họa & Đề kiểm tra đối chứng (Đang cập nhật)",
+            desc: "Kế hoạch bài dạy thực nghiệm Chương I Toán 12 và phiếu khảo sát hứng thú học tập.",
+            type: "doc",
+            url: "#",
+            newTab: false
+          }
+        ]
+      }
+    ];
+
+    const typeMeta = {
+      web: { label: "Mô phỏng Web", badge: "badge-web", btn: "btn-web", action: "Mở mô phỏng →" },
+      manim: { label: "Video Manim", badge: "badge-manim", btn: "btn-manim", action: "Xem video →" },
+      latex: { label: "Phiếu LaTeX", badge: "badge-latex", btn: "btn-latex", action: "Xem / Tải PDF →" },
+      doc: { label: "Tài liệu", badge: "badge-doc", btn: "btn-doc", action: "Mở tài liệu →" }
+    };
+
+    const treeRoot = document.getElementById("treeRoot");
+    const searchInput = document.getElementById("searchInput");
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const btnExpandAll = document.getElementById("btnExpandAll");
+    const btnCollapseAll = document.getElementById("btnCollapseAll");
+
+    let activeType = "all";
+    let searchQuery = "";
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function countLeafItems(node) {
+      if (!node.children) return 1;
+      return node.children.reduce((sum, child) => sum + countLeafItems(child), 0);
+    }
+
+    function filterTree(nodes, query, type) {
+      const result = [];
+      const q = normalizeText(query.trim());
+
+      for (const node of nodes) {
+        if (node.children) {
+          const folderMatches = q && normalizeText(node.name).includes(q);
+          const filteredChildren = filterTree(node.children, folderMatches ? "" : query, type);
+          if (filteredChildren.length > 0) {
+            result.push({
+              ...node,
+              open: q || type !== "all" ? true : node.open,
+              children: filteredChildren
+            });
+          }
+        } else {
+          const typeMatches = type === "all" || node.type === type;
+          const textMatches =
+            !q ||
+            normalizeText(node.title).includes(q) ||
+            normalizeText(node.desc).includes(q);
+          if (typeMatches && textMatches) {
+            result.push(node);
+          }
+        }
+      }
+      return result;
+    }
+
+    function buildNodeElement(node, level = 0) {
+      const li = document.createElement("li");
+
+      if (node.children) {
+        li.className = `tree-folder level-${Math.min(level, 2)}${node.open ? " open" : ""}`;
+
+        const header = document.createElement("div");
+        header.className = "folder-header";
+
+        const total = countLeafItems(node);
+        const icon = node.open ? "📂" : "📁";
+
+        header.innerHTML = `
+          <span class="caret">▶</span>
+          <span class="folder-icon">${icon}</span>
+          <span class="folder-name">${node.name}</span>
+          <span class="count-badge">${total} mục</span>
+        `;
+
+        header.addEventListener("click", () => {
+          const isOpen = li.classList.toggle("open");
+          header.querySelector(".folder-icon").textContent = isOpen ? "📂" : "📁";
+        });
+
+        const ul = document.createElement("ul");
+        ul.className = "tree-children";
+        node.children.forEach((child) => ul.appendChild(buildNodeElement(child, level + 1)));
+
+        li.appendChild(header);
+        li.appendChild(ul);
+      } else {
+        li.className = "tree-item";
+        const meta = typeMeta[node.type] || typeMeta.doc;
+        const targetAttr = node.newTab ? 'target="_blank" rel="noopener noreferrer"' : "";
+
+        li.innerHTML = `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-top">
+                <span class="badge ${meta.badge}">${meta.label}</span>
+                <span class="item-title">${node.title}</span>
+              </div>
+              <div class="item-desc">${node.desc}</div>
+            </div>
+            <a class="item-btn ${meta.btn}" href="${node.url}" ${targetAttr}>${meta.action}</a>
+          </div>
+        `;
+      }
+
+      return li;
+    }
+
+    function renderTree() {
+      treeRoot.innerHTML = "";
+      const filtered = filterTree(treeData, searchQuery, activeType);
+
+      if (filtered.length === 0) {
+        treeRoot.innerHTML = `<li class="empty-state">Không tìm thấy học liệu phù hợp với từ khóa hoặc bộ lọc hiện tại.</li>`;
+        return;
+      }
+
+      filtered.forEach((node) => treeRoot.appendChild(buildNodeElement(node, 0)));
+    }
+
+    function setAllFolders(openState) {
+      document.querySelectorAll(".tree-folder").forEach((folder) => {
+        folder.classList.toggle("open", openState);
+        const iconEl = folder.querySelector(":scope > .folder-header .folder-icon");
+        if (iconEl) iconEl.textContent = openState ? "📂" : "📁";
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTree();
+    });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeType = chip.dataset.type;
+        renderTree();
+      });
+    });
+
+    btnExpandAll.addEventListener("click", () => setAllFolders(true));
+    btnCollapseAll.addEventListener("click", () => setAllFolders(false));
+
+    renderTree();
+  </script>
+</body>
+</html>
