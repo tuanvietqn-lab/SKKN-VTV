@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ SKKN | Ôn thi Tốt nghiệp THPT Môn Toán</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.55;
+    }
+
+    /* Banner đầu trang có ảnh nền Trường THPT Quốc Học Quy Nhơn */
+    .hero {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 58, 138, 0.68) 100%),
+        url("bg-quoc-hoc.jpg");
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      padding: 52px 20px 44px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.6);
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin: 0 auto 16px;
+      text-shadow: 0 1px 8px rgba(15, 23, 42, 0.55);
+    }
+
+    .author-meta {
+      display: inline-block;
+      font-size: 0.88rem;
+      color: #bfdbfe;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.38);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    /* Nút hành động chính trên banner */
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cta-btn {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .cta-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    .cta-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Khung nội dung chính */
+    .container {
+      max-width: 1060px;
+      margin: -22px auto 0;
+      padding: 0 16px 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 3 Thẻ trụ cột khoa học */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-icon {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h2 {
+      font-size: 1.05rem;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.87rem;
+      color: var(--slate-500);
+      margin-bottom: 12px;
+    }
+
+    .pillar-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pillar-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Tiêu đề khu vực */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.2rem;
+      color: var(--slate-900);
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    /* Thanh công cụ tìm kiếm & lọc */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: #e2e8f0;
+      color: var(--slate-900);
+    }
+
+    .type-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      color: var(--slate-700);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Cây thư mục */
+    .tree-panel {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .tree-list { list-style: none; }
+
+    .tree-children {
+      list-style: none;
+      margin-left: 14px;
+      padding-left: 16px;
+      border-left: 2px solid var(--slate-200);
+      margin-top: 4px;
+    }
+
+    .tree-folder { margin-bottom: 8px; }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .folder-header:hover { background: var(--slate-100); }
+
+    .tree-folder.level-0 > .folder-header {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .tree-folder.level-0 > .folder-header:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .tree-folder.level-1 > .folder-header {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 14px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      transition: transform 0.18s ease;
+    }
+
+    .tree-folder.open > .folder-header .caret { transform: rotate(90deg); }
+    .tree-folder:not(.open) > .tree-children { display: none; }
+    .folder-name { flex: 1; }
+
+    .count-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tree-item { margin: 6px 0; }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .item-row:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 3px 10px rgba(30, 64, 175, 0.06);
+    }
+
+    .item-info { flex: 1; min-width: 0; }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .badge-web { background: var(--primary-soft); color: var(--primary); }
+    .badge-manim { background: var(--purple-soft); color: var(--purple); }
+    .badge-latex { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-doc { background: var(--amber-soft); color: var(--amber); }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+    }
+
+    .item-btn {
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .item-btn:hover { opacity: 0.9; }
+    .btn-web { background: var(--primary); color: #ffffff; }
+    .btn-manim { background: var(--purple); color: #ffffff; }
+    .btn-latex { background: var(--emerald); color: #ffffff; }
+    .btn-doc { background: var(--amber); color: #ffffff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--slate-500);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 640px) {
+      .tree-children {
+        margin-left: 8px;
+        padding-left: 10px;
+      }
+      .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .item-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      border-top: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">SÁNG KIẾN KINH NGHIỆM MÔN TOÁN THPT • CHƯƠNG TRÌNH GDPT 2018</div>
+      <h1>Hệ thống Học liệu Số Ôn thi Tốt nghiệp THPT</h1>
+      <p>
+        Ứng dụng Gemini AI xây dựng mô phỏng tương tác Web, video hoạt họa Manim và phiếu học tập LaTeX chuẩn cấu trúc đề thi minh họa TN THPT.
+      </p>
+      <div class="author-meta">Tác giả: Huỳnh Thanh Tuấn - Vũ Tuấn Việt &nbsp;•&nbsp; Trường THPT Quốc Học Quy Nhơn</div>
+
+      <div class="hero-cta">
+        <a class="cta-btn cta-primary" href="https://tuanvietqn-lab.github.io/skkn-toan-thpt/" target="_blank" rel="noopener noreferrer">
+          🚀 Mở Kho Học liệu số (skkn-toan-thpt)
+        </a>
+        <a class="cta-btn cta-secondary" href="#cau-truc-hoc-lieu">
+          📂 Xem Cấu trúc Chuyên đề
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Trụ cột nội dung chính của SKKN -->
+    <section class="pillars-grid">
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-icon">📝</div>
+          <h2>1. Đề minh họa TN THPT</h2>
+          <p>Giải chi tiết trọn bộ một đề minh họa chuẩn cấu trúc mới (Phần I, II, III), kèm định hướng tư duy và nhận diện mô hình toán.</p>
+        </div>
+        <a class="pillar-link" href="#cau-truc-hoc-lieu" onclick="quickFilter('đề minh họa')">Xem chuyên mục →</a>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-icon">🧩</div>
+          <h2>2. Chuyên đề &amp; Mô hình quan trọng</h2>
+          <p>Phân rã thành các chuyên đề nhỏ: Tối ưu thực tế (Đạo hàm), Tích phân hình học, Oxyz thực tiễn và Xác suất Bayes / Bảng 2×2.</p>
+        </div>
+        <a class="pillar-link" href="#cau-truc-hoc-lieu" onclick="quickFilter('chuyên đề')">Khám phá chuyên đề →</a>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-icon">🌐</div>
+          <h2>3. Kho Học liệu số Tương tác</h2>
+          <p>Thư viện 12+ bài mô phỏng Web, video Manim có thuyết minh và phiếu học tập PDF dùng trực tiếp trên lớp và tự học.</p>
+        </div>
+        <a class="pillar-link" href="https://tuanvietqn-lab.github.io/skkn-toan-thpt/" target="_blank" rel="noopener noreferrer">Truy cập ngay →</a>
+      </div>
+    </section>
+
+    <!-- Khu vực cây thư mục khoa học -->
+    <div class="section-head" id="cau-truc-hoc-lieu">
+      <h2>Cấu trúc Khoa học Hệ thống Ôn thi</h2>
+      <span>Nhấn vào từng chuyên mục để mở rộng hoặc thu gọn</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm nhanh bài toán, chuyên đề, mô hình (ví dụ: Parabol, Oxyz, Bayes, máng nước)..." />
+      </div>
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="btnExpandAll">Mở rộng tất cả</button>
+        <button class="tool-btn" id="btnCollapseAll">Thu gọn tất cả</button>
+      </div>
+    </div>
+
+    <div class="type-filters" id="typeFilters">
+      <button class="filter-chip active" data-type="all">Tất cả</button>
+      <button class="filter-chip" data-type="web">🌐 Mô phỏng Web</button>
+      <button class="filter-chip" data-type="manim">🎬 Video Manim</button>
+      <button class="filter-chip" data-type="latex">📄 Phiếu LaTeX (PDF)</button>
+      <button class="filter-chip" data-type="doc">📘 Đề / Tài liệu</button>
+    </div>
+
+    <section class="tree-panel">
+      <ul class="tree-list" id="treeRoot"></ul>
+    </section>
+  </main>
+
+  <footer>
+    SKKN Toán THPT — Huỳnh Thanh Tuấn &amp; Vũ Tuấn Việt &nbsp;|&nbsp; Trường THPT Quốc Học Quy Nhơn &nbsp;|&nbsp; Lưu trữ trên GitHub Pages
+  </footer>
+
+  <script>
+    const REPO_SO = "https://tuanvietqn-lab.github.io/skkn-toan-thpt/";
+
+    const treeData = [
+      {
+        name: "Phần I: Giải trọn bộ Đề minh họa TN THPT (Chuẩn GDPT 2018)",
+        open: true,
+        children: [
+          {
+            title: "Đề minh họa TN THPT — Lời giải chi tiết & Phân tích cấu trúc",
+            desc: "Tổng hợp hướng dẫn giải đầy đủ Phần I (12 câu nhiều lựa chọn), Phần II (4 câu Đúng/Sai) và Phần III (6 câu trả lời ngắn).",
+            type: "doc",
+            url: "#", // Thay bằng link file PDF giải đề minh họa của bạn
+            newTab: false
+          },
+          {
+            title: "Kho đề & phiếu luyện tập tổng hợp (Cập nhật liên tục)",
+            desc: "Truy cập trực tiếp Kho học liệu số để làm bài tương tác và xem lời giải các câu vận dụng.",
+            type: "web",
+            url: REPO_SO,
+            newTab: true
+          }
+        ]
+      },
+      {
+        name: "Phần II: Các Chuyên đề trọng tâm & Mô hình Toán thực tiễn",
+        open: true,
+        children: [
+          {
+            name: "Chuyên đề 1: Ứng dụng đạo hàm & Bài toán tối ưu hóa thực tế",
+            open: true,
+            children: [
+              {
+                title: "Mô phỏng: Khảo sát Sự biến thiên & Cực trị Hàm bậc ba",
+                desc: "Kéo thanh trượt tham số m để quan sát đồ thị, tiếp tuyến nằm ngang, quỹ tích cực trị và đạo hàm cập nhật bằng KaTeX.",
+                type: "web",
+                url: "001-Mophonghambacba.html",
+                newTab: false
+              },
+              {
+                title: "Video Manim: Mối liên hệ giữa dấu y' và tính đơn điệu",
+                desc: "Tiếp tuyến trượt dọc theo đồ thị y = x³ - 3x + 1, đổi màu theo dấu hệ số góc k = y' kèm thuyết minh tiếng Việt.",
+                type: "manim",
+                url: "https://youtu.be/uZymhT8OYTI",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Tối ưu hóa lưu lượng máng dẫn nước hình thang cân",
+                desc: "Xác định góc nghiêng thành máng để tối đa hóa diện tích mặt cắt ngang và lưu lượng nước.",
+                type: "web",
+                url: REPO_SO + "2026-12-18_Toi_Uu_Mang_Dan_Nuoc_Hinh_Thang/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Tối ưu hóa thể tích hộp chữ nhật không nắp",
+                desc: "Tìm cạnh hình vuông cắt bỏ ở bốn góc tấm nhôm để gập thành hộp chữ nhật có thể tích lớn nhất.",
+                type: "web",
+                url: REPO_SO + "2026-12-17_Toi_Uu_The_Tich_Hop_Khong_Nap/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Tối ưu thể tích khối nón từ quạt tròn",
+                desc: "Ứng dụng đạo hàm tìm bán kính đáy, chiều cao và góc ở tâm quạt tròn để khối nón đạt thể tích lớn nhất.",
+                type: "web",
+                url: REPO_SO + "2026-12-10_Toi_Uu_The_Tich_Hinh_Non_Tu_Quat_Tron/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Tối ưu thiết kế bể chứa hình trụ",
+                desc: "Tối ưu chi phí vật liệu chế tạo bể chứa hình trụ có nắp và không nắp với thể tích cố định.",
+                type: "web",
+                url: REPO_SO + "2026-12-09_Toi_Uu_Thiet_Ke_Be_Chua_Hinh_Tru/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Bài toán tối ưu chi phí đường ống dẫn dầu",
+                desc: "Ứng dụng đạo hàm giải bài toán tối ưu chi phí xây dựng đường ống thực tế, kèm phiếu luyện tập.",
+                type: "web",
+                url: REPO_SO + "2026-12-08_Toi_Uu_Chi_Phi_Duong_Ong_Dan_Dau/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Trực quan hóa Đường tiệm cận xiên",
+                desc: "Điều chỉnh hệ số a, b, k, x₀ và cho điểm M chạy ra vô cực để quan sát khoảng cách MN tiến dần về 0.",
+                type: "web",
+                url: "003-mo-phong-tiem-can-xien.html",
+                newTab: false
+              }
+            ]
+          },
+          {
+            name: "Chuyên đề 2: Nguyên hàm, Tích phân & Mô hình hình học",
+            open: true,
+            children: [
+              {
+                title: "Mô phỏng: Cổng Parabol và Khối tròn xoay",
+                desc: "Bài toán thiết kế cổng chào Parabol, tối ưu diện tích cửa kính nội tiếp và tính thể tích khối tròn xoay.",
+                type: "web",
+                url: REPO_SO + "2026-12-08_Ung_Dung_Tich_Phan_Cong_Parabol_Va_Khoi_Tron_Xoay/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Hệ thống Pin năng lượng mặt trời",
+                desc: "Khảo sát nguyên hàm năng lượng lưu trữ và tính tích phân điện năng tích lũy theo tốc độ công suất.",
+                type: "web",
+                url: REPO_SO + "2026-12-15_Ung_Dung_Tich_Phan_Pin_Mat_Troi/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Diện tích tam giác trên Parabol",
+                desc: "Khám phá tính bất biến diện tích tam giác có ba đỉnh lập thành cấp số cộng hoành độ trên parabol.",
+                type: "web",
+                url: REPO_SO + "2026-12-10_Dien_Tich_Tam_Giac_Tren_Parabol/index.html",
+                newTab: true
+              }
+            ]
+          },
+          {
+            name: "Chuyên đề 3: Hình học không gian Oxyz thực tiễn",
+            open: false,
+            children: [
+              {
+                title: "Mô phỏng: Khoảng cách từ máy bay đến vành đai bảo vệ (Oxyz)",
+                desc: "Tìm khoảng cách ngắn nhất từ máy bay bay thẳng đến vành đai tròn bảo vệ trong không gian Oxyz.",
+                type: "web",
+                url: REPO_SO + "2026-12-16_Khoang_Cach_May_Bay_Den_Vanh_Dai_Oxyz/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Đường bay Flycam và vùng phủ sóng Radar",
+                desc: "Viết phương trình đường thẳng, mặt cầu, tìm khoảng cách ngắn nhất và độ dài dây cung cắt vùng quét radar.",
+                type: "web",
+                url: REPO_SO + "2026-12-08_Ung_Dung_Oxyz_Duong_Bay_Flycam_Va_Mat_Cau/index.html",
+                newTab: true
+              }
+            ]
+          },
+          {
+            name: "Chuyên đề 4: Xác suất có điều kiện & Công thức Bayes",
+            open: false,
+            children: [
+              {
+                title: "Mô phỏng: Bảng thống kê 2×2 & Xác suất AI Y tế",
+                desc: "Lập bảng phân loại 2×2 từ 10.000 hồ sơ y tế để tính xác suất có điều kiện trong tầm soát bệnh bằng AI.",
+                type: "web",
+                url: REPO_SO + "2026-12-15_Bang_Thong_Ke_2x2_Va_Xac_Suat_AI_Y_Te/index.html",
+                newTab: true
+              },
+              {
+                title: "Mô phỏng: Xác suất có điều kiện và Công thức Bayes",
+                desc: "Ứng dụng sơ đồ cây xác suất và công thức Bayes giải bài toán xét nghiệm y khoa và kiểm soát chất lượng.",
+                type: "web",
+                url: REPO_SO + "2026-12-10_Xac_Suat_Co_Dieu_Kien_Va_Cong_Thuc_Bayes/index.html",
+                newTab: true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        name: "Phần III: Báo cáo SKKN & Phiếu học tập PDF",
+        open: false,
+        children: [
+          {
+            title: "Phiếu học tập số 01: Tính đơn điệu & Cực trị (PDF)",
+            desc: "Phiếu khám phá biên soạn bằng LaTeX + TikZ đồng bộ với mô phỏng Web và Video Manim.",
+            type: "latex",
+            url: "phieu-hoc-tap-01.pdf",
+            newTab: true
+          },
+          {
+            title: "Phiếu học tập số 02: Thể tích khối hộp (PDF)",
+            desc: "Phiếu học tập hướng dẫn giải bài toán tối ưu thể tích hình hộp không nắp.",
+            type: "latex",
+            url: "002-phieu.pdf",
+            newTab: true
+          },
+          {
+            title: "Kho phiếu PDF tổng hợp (12 chuyên đề)",
+            desc: "Mở trang skkn-toan-thpt để xem và tải nhanh tất cả các phiếu học tập PDF.",
+            type: "latex",
+            url: REPO_SO,
+            newTab: true
+          }
+        ]
+      }
+    ];
+
+    const typeMeta = {
+      web: { label: "Mô phỏng Web", badge: "badge-web", btn: "btn-web", action: "Mở mô phỏng →" },
+      manim: { label: "Video Manim", badge: "badge-manim", btn: "btn-manim", action: "Xem video →" },
+      latex: { label: "Phiếu LaTeX", badge: "badge-latex", btn: "btn-latex", action: "Xem / Tải PDF →" },
+      doc: { label: "Đề / Tài liệu", badge: "badge-doc", btn: "btn-doc", action: "Mở tài liệu →" }
+    };
+
+    const treeRoot = document.getElementById("treeRoot");
+    const searchInput = document.getElementById("searchInput");
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const btnExpandAll = document.getElementById("btnExpandAll");
+    const btnCollapseAll = document.getElementById("btnCollapseAll");
+
+    let activeType = "all";
+    let searchQuery = "";
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function countLeafItems(node) {
+      if (!node.children) return 1;
+      return node.children.reduce((sum, child) => sum + countLeafItems(child), 0);
+    }
+
+    function filterTree(nodes, query, type) {
+      const result = [];
+      const q = normalizeText(query.trim());
+
+      for (const node of nodes) {
+        if (node.children) {
+          const folderMatches = q && normalizeText(node.name).includes(q);
+          const filteredChildren = filterTree(node.children, folderMatches ? "" : query, type);
+          if (filteredChildren.length > 0) {
+            result.push({
+              ...node,
+              open: q || type !== "all" ? true : node.open,
+              children: filteredChildren
+            });
+          }
+        } else {
+          const typeMatches = type === "all" || node.type === type;
+          const textMatches =
+            !q ||
+            normalizeText(node.title).includes(q) ||
+            normalizeText(node.desc).includes(q);
+          if (typeMatches && textMatches) {
+            result.push(node);
+          }
+        }
+      }
+      return result;
+    }
+
+    function buildNodeElement(node, level = 0) {
+      const li = document.createElement("li");
+
+      if (node.children) {
+        li.className = `tree-folder level-${Math.min(level, 2)}${node.open ? " open" : ""}`;
+        const header = document.createElement("div");
+        header.className = "folder-header";
+        const total = countLeafItems(node);
+        const icon = node.open ? "📂" : "📁";
+
+        header.innerHTML = `
+          <span class="caret">▶</span>
+          <span class="folder-icon">${icon}</span>
+          <span class="folder-name">${node.name}</span>
+          <span class="count-badge">${total} mục</span>
+        `;
+
+        header.addEventListener("click", () => {
+          const isOpen = li.classList.toggle("open");
+          header.querySelector(".folder-icon").textContent = isOpen ? "📂" : "📁";
+        });
+
+        const ul = document.createElement("ul");
+        ul.className = "tree-children";
+        node.children.forEach((child) => ul.appendChild(buildNodeElement(child, level + 1)));
+
+        li.appendChild(header);
+        li.appendChild(ul);
+      } else {
+        li.className = "tree-item";
+        const meta = typeMeta[node.type] || typeMeta.doc;
+        const targetAttr = node.newTab ? 'target="_blank" rel="noopener noreferrer"' : "";
+
+        li.innerHTML = `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-top">
+                <span class="badge ${meta.badge}">${meta.label}</span>
+                <span class="item-title">${node.title}</span>
+              </div>
+              <div class="item-desc">${node.desc}</div>
+            </div>
+            <a class="item-btn ${meta.btn}" href="${node.url}" ${targetAttr}>${meta.action}</a>
+          </div>
+        `;
+      }
+
+      return li;
+    }
+
+    function renderTree() {
+      treeRoot.innerHTML = "";
+      const filtered = filterTree(treeData, searchQuery, activeType);
+
+      if (filtered.length === 0) {
+        treeRoot.innerHTML = `<li class="empty-state">Không tìm thấy học liệu phù hợp.</li>`;
+        return;
+      }
+
+      filtered.forEach((node) => treeRoot.appendChild(buildNodeElement(node, 0)));
+    }
+
+    function setAllFolders(openState) {
+      document.querySelectorAll(".tree-folder").forEach((folder) => {
+        folder.classList.toggle("open", openState);
+        const iconEl = folder.querySelector(":scope > .folder-header .folder-icon");
+        if (iconEl) iconEl.textContent = openState ? "📂" : "📁";
+      });
+    }
+
+    function quickFilter(keyword) {
+      searchInput.value = keyword;
+      searchQuery = keyword;
+      renderTree();
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTree();
+    });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeType = chip.dataset.type;
+        renderTree();
+      });
+    });
+
+    btnExpandAll.addEventListener("click", () => setAllFolders(true));
+    btnCollapseAll.addEventListener("click", () => setAllFolders(false));
+
+    renderTree();
+  </script>
+</body>
+</html>
